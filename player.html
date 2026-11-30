@@ -125,6 +125,10 @@ input[type=range]{accent-color:#ff5364;min-width:90px;flex:1}
     message.textContent=text;
     setStatus(text);
     setControlsEnabled(false);
+    qualityWrap.hidden=true;
+    captionsWrap.hidden=true;
+    quality.disabled=true;
+    captions.disabled=true;
     if(hls){hls.destroy();hls=null;}
   }
   function formatTime(value){
@@ -158,6 +162,7 @@ input[type=range]{accent-color:#ff5364;min-width:90px;flex:1}
   function refreshQuality(){
     if(!hls||!hls.levels||hls.levels.length<2){
       qualityWrap.hidden=true;
+      quality.disabled=true;
       return;
     }
     const selected=hls.currentLevel;
@@ -170,6 +175,7 @@ input[type=range]{accent-color:#ff5364;min-width:90px;flex:1}
       quality.appendChild(option);
     });
     quality.value=String(selected<0?-1:selected);
+    quality.disabled=false;
     qualityWrap.hidden=false;
   }
   function refreshCaptions(){
@@ -196,6 +202,7 @@ input[type=range]{accent-color:#ff5364;min-width:90px;flex:1}
       captions.appendChild(option);
     });
     captionsWrap.hidden=options.length<2;
+    captions.disabled=options.length<2;
     captions.value=options.some(function(item){return item.value===selected;})?selected:"-1";
   }
 
